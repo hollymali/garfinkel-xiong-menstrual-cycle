@@ -1,0 +1,29 @@
+{
+  "scn_mean": 156,
+  "sleep_mean": 1.1833333333333333,
+  "clamp_r": 0.024502482085001002,
+  "clamp_n": 0.9786191751769332,
+  "long_window_checks": [
+    {
+      "condition": "Both constant",
+      "peak_h": 1.4237288135593222,
+      "mean_e2": 5.967807132028953
+    },
+    {
+      "condition": "Both + R clamped",
+      "peak_h": 1.4237288135593222,
+      "mean_e2": 5.978518442188225
+    },
+    {
+      "condition": "Both + N clamped",
+      "peak_h": 1.4237288135593222,
+      "mean_e2": 5.978243283752351
+    },
+    {
+      "condition": "Both + R,N clamped",
+      "peak_h": 1.4237288135593222,
+      "mean_e2": 5.978548124405361
+    }
+  ],
+  "original_baseline_check": "bitwise identical for all five states over 6 h"
+}

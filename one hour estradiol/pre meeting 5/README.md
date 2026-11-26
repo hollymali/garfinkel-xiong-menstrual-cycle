@@ -15,12 +15,12 @@ From this directory:
 python ../meeting12/parameter_sweep.py
 ```
 
-This opens one window containing E2/LH time series, parameter controls, and live E2 FFT plots. Gray lines show the digitized Licinio day repeated across three days. Both spectra use seven-minute samples, linear detrending, and raw FFT power. See `../meeting12/README.md` for details.
+This opens one window containing E2/LH time series, parameter controls, and live E2 FFT plots. Gray lines show the digitized Licinio day repeated across three days. Both spectra use seven-minute samples and direct magnitude-squared FFT power, without mean subtraction, detrending, or division by the number of samples. See `../meeting12/README.md` for details.
 
-NumPy and Matplotlib are required. The independent FFT verification and `../meeting12/compare.py` also use SciPy.
+NumPy and Matplotlib are required.
 
 ```shell
-python -m pip install numpy matplotlib scipy
+python -m pip install numpy matplotlib
 python -B ../meeting12/check_parameter_sweep_fft.py
 ```
 

@@ -32,17 +32,15 @@ def load_licinio():
 
 
 def fft_power(values):
-    """Match meeting12/compare.py: linear detrend, then |rFFT|^2 / N.
+    """Calculate |rFFT(values)|^2 directly, without subtracting the mean.
 
-    The zero-frequency and final rFFT bins are omitted, as in that comparison.
-    This is raw FFT power, without peak normalization or PSD scaling.
+    The zero-frequency and final rFFT bins are omitted for the period plots.
+    This is raw FFT power, without division by N or N**2,
+    peak normalization, or PSD scaling.
     """
     values = np.asarray(values, dtype=float)
-    design = np.column_stack((np.arange(1, len(values) + 1) / len(values),
-                              np.ones(len(values))))
-    detrended = values - design @ np.linalg.lstsq(design, values, rcond=None)[0]
-    coefficients = np.fft.rfft(detrended)
-    return np.abs(coefficients[1:-1]) ** 2 / len(values)
+    coefficients = np.fft.rfft(values)
+    return np.abs(coefficients[1:-1]) ** 2
 
 
 def fft_spectrum(values):
@@ -427,7 +425,7 @@ class ParameterExplorer:
         self.fft_axes = {"full": self.figure.add_subplot(grid[0, :])}
         for name, cell in zip(tuple(FFT_WINDOWS)[1:], (grid[1, 0], grid[1, 1], grid[2, 0], grid[2, 1])):
             self.fft_axes[name] = self.figure.add_subplot(cell)
-        self.figure.text(.805, .875, "E2 FFT: 7-min samples; linear detrend; |FFT|² / N",
+        self.figure.text(.805, .875, "E2 FFT: 7-min samples; |FFT|²",
                          ha="center", fontsize=9)
         period, power = fft_spectrum(licinio)
         self.fft_lines = {}
@@ -454,8 +452,8 @@ class ParameterExplorer:
         axis.legend(fontsize=6.5, ncol=2, loc="upper left")
 
     def update_fft(self, trace):
-        # The retained 73rd hour supplies 07:00-08:00 on the final morning.
-        values = np.interp(VIEW_START + 1 + FFT_HOURS, trace["time_h"], trace["E2"])
+        # Warmup is already removed: skip 1 hour (2400 points) to reach 08:00.
+        values = trace["E2"][2400::280][:len(FFT_HOURS)]
         period, power = fft_spectrum(values)
         for name, (low, high) in FFT_WINDOWS.items():
             keep = (period >= low) & (period <= high)

@@ -1,0 +1,107 @@
+{
+  "model_file": "C:\\Users\\holly\\source\\garfinkel-xiong-menstrual-cycle\\one hour estradiol\\meeting13\\MODEL.py",
+  "model_sha256": "85ee8a44740d0a8ec82099e0987db04360ac1f50a49a0238ec2e0d5744bc77c8",
+  "script_sha256": "1cd7efebb1b97784de5e939e01c5ce7d20bca719575dcaafed9099fe9581f60c",
+  "software": {
+    "python": "3.11.9",
+    "numpy": "2.3.1",
+    "matplotlib": "3.10.3"
+  },
+  "parameters": {
+    "constant_inflow": 6,
+    "production_scale": 210.7,
+    "activation_midpoint": 1,
+    "activation_exponent": 5,
+    "inhibition_midpoint": 1,
+    "inhibition_exponent": 5,
+    "n_gain": 1,
+    "n_e2_midpoint": 30.2,
+    "e2_feedback_exponent": 2.36,
+    "n_period_exponent": 2.36,
+    "n_amplitude_exponent": 2.36,
+    "n_relaxation": 1,
+    "gnrh_pulse_jump": 1,
+    "lh_gnrh_gain": 1,
+    "period_min": 67.5,
+    "period_max": 76.73,
+    "scn_min": 35,
+    "scn_max": 277,
+    "sleep_multiplier": 1.55,
+    "scn_phase": 16.8,
+    "gnrh_half_life_min": 4.09,
+    "lh_half_life_min": 29,
+    "e2_half_life_min": 22.53
+  },
+  "gnrh_measure": "Direct GnRH state returned by MODEL.simulate_endocrine; not reconstructed",
+  "window_selection": "First 24 hours after MODEL.WARMUP_H; no search for a favorable day",
+  "pulse_matching_method": "Events are floor(phi) increments, recorded at the post-jump sample i+1. Detect all sampled local maxima independently, without prominence thresholds. Count maxima of each state from each event (inclusive) to the next event (exclusive). A one-to-one match requires one GnRH maximum at the event and one later LH maximum. Follow the final event beyond the plotted day if necessary.",
+  "lag_definition": "LH local peak time minus GnRH local peak time; positive means LH later",
+  "limitations": "This deterministic baseline day supports only a model-output comparison, not biological validation or a parameter-independent fixed lag. Peak delay is not an explicit transport delay. Traces are individually divided by daily maxima for plotting, so visual height does not compare concentrations. Lag estimates are on the Euler time grid.",
+  "baseline": {
+    "window_model_hours": [
+      96.0,
+      120.0
+    ],
+    "window_clock_hours": [
+      7.0,
+      7.0
+    ],
+    "step_seconds": 1.5,
+    "full_integration_output_hours": 72.0,
+    "gnrh_events_in_day": 17,
+    "gnrh_local_peaks_in_day": 17,
+    "lh_local_peaks_in_day": 17,
+    "one_delayed_lh_peak_per_gnrh_event": true,
+    "events_with_lh_peak_after_displayed_day": 0,
+    "peak_lag_minutes": {
+      "matched_count": 17,
+      "minimum": 11.575000000000557,
+      "median": 12.37499999999983,
+      "maximum": 13.149999999999977
+    },
+    "unshifted_pearson_r_of_states_in_day": 0.24877812223321388,
+    "lh_euler_recurrence_max_abs_error": 0.0,
+    "normalization": {
+      "GnRH_day_max": 93.64019463631405,
+      "LH_day_max_IU_per_L": 7.000592384486408
+    }
+  },
+  "half_step_check": {
+    "statistics": {
+      "window_model_hours": [
+        96.0,
+        120.0
+      ],
+      "window_clock_hours": [
+        7.0,
+        7.0
+      ],
+      "step_seconds": 0.75,
+      "full_integration_output_hours": 72.0,
+      "gnrh_events_in_day": 17,
+      "gnrh_local_peaks_in_day": 17,
+      "lh_local_peaks_in_day": 17,
+      "one_delayed_lh_peak_per_gnrh_event": true,
+      "events_with_lh_peak_after_displayed_day": 0,
+      "peak_lag_minutes": {
+        "matched_count": 17,
+        "minimum": 11.587499999999693,
+        "median": 12.38750000000067,
+        "maximum": 13.174999999999955
+      },
+      "unshifted_pearson_r_of_states_in_day": 0.2494429408875513,
+      "lh_euler_recurrence_max_abs_error": 0.0,
+      "normalization": {
+        "GnRH_day_max": 93.75060817956773,
+        "LH_day_max_IU_per_L": 7.00624124778336
+      }
+    },
+    "same_event_count": true,
+    "max_absolute_pulse_lag_change_minutes": 0.025000000000829914,
+    "comparison": "Paired by chronological event number in each run"
+  },
+  "files": {
+    "figure": "figures/gnrh_lh_one_day_model_overlay.png",
+    "pulse_lags": "data/gnrh_lh_one_day_pulse_lags.csv"
+  }
+}

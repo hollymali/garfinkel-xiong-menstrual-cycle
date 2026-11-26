@@ -71,8 +71,22 @@ def simulate_endocrine(
     gnrh_half_life_min=4.09,
     lh_half_life_min=29,
     e2_half_life_min=22.53,
+    e2_feedback_exponent=None,
+    n_amplitude_exponent=None,
+    n_period_exponent=None,
 ):
-    """Integrate N, GnRH, LH, ovarian responsiveness R, E2, and phase."""
+    """Integrate the HPG model with optional independent central exponents.
+
+    None preserves the shared central exponent used by the existing explorer.
+    An explicit e2_feedback_exponent changes only E2 -> N, including initial N.
+    n_amplitude_exponent changes only the N-to-pulse-amplitude Hill map;
+    n_period_exponent changes only the N-to-pulse-period Hill map.
+    """
+    feedback_h = central_hill_exponent if e2_feedback_exponent is None else e2_feedback_exponent
+    amplitude_h = central_hill_exponent if n_amplitude_exponent is None else n_amplitude_exponent
+    period_h = central_hill_exponent if n_period_exponent is None else n_period_exponent
+    if any(not np.isfinite(h) or h <= 0 for h in (feedback_h, amplitude_h, period_h)):
+        raise ValueError('Central Hill exponents must be finite and positive')
     if not (1 <= activation_exponent <= 8 and 1 <= inhibition_exponent <= 8):
         raise ValueError('LH Hill exponents must be in [1,8]')
     if not 0 < step_h <= min(1., 1./n_relaxation,
@@ -88,16 +102,16 @@ def simulate_endocrine(
     responsiveness=np.empty(len(time_h))
     sleep=(((time_h+7)%24>=23)|((time_h+7)%24<7)).astype(float)
     gnrh[0],lh[0],e2[0],phi[0]=0.,3.,19.,0.
-    n_state[0]=n_gain*n_e2_midpoint**central_hill_exponent/(n_e2_midpoint**central_hill_exponent+e2[0]**central_hill_exponent)
+    n_state[0]=n_gain*n_e2_midpoint**feedback_h/(n_e2_midpoint**feedback_h+e2[0]**feedback_h)
     responsiveness[0]=inhibition_midpoint**inhibition_exponent/(inhibition_midpoint**inhibition_exponent+lh[0]**inhibition_exponent)
     for i in range(len(time_h)-1):
         phi[i+1]=phi[i]+60.*step_h/(
-            (period_max-(period_max-period_min)*n_state[i]**central_hill_exponent/(1.+n_state[i]**central_hill_exponent))
+            (period_max-(period_max-period_min)*n_state[i]**period_h/(1.+n_state[i]**period_h))
             *(1.+(sleep_multiplier-1.)*sleep[i]))
         n_state[i+1]=n_state[i]+step_h*n_relaxation*(
-            n_gain*n_e2_midpoint**central_hill_exponent/(n_e2_midpoint**central_hill_exponent+e2[i]**central_hill_exponent)-n_state[i])
+            n_gain*n_e2_midpoint**feedback_h/(n_e2_midpoint**feedback_h+e2[i]**feedback_h)-n_state[i])
         gnrh[i+1]=gnrh[i]-step_h*(60.*np.log(2.)/gnrh_half_life_min)*gnrh[i]+(
-            gnrh_pulse_jump*n_state[i]**central_hill_exponent/(1.+n_state[i]**central_hill_exponent)
+            gnrh_pulse_jump*n_state[i]**amplitude_h/(1.+n_state[i]**amplitude_h)
             *((scn_max+scn_min)/2.+(scn_max-scn_min)/2.*np.cos(2.*np.pi*(time_h[i]%24.-scn_phase)/24.))
             *(np.floor(phi[i+1])-np.floor(phi[i])))
         lh[i+1]=lh[i]+step_h*(lh_gnrh_gain*gnrh[i]-(60.*np.log(2.)/lh_half_life_min)*lh[i])
@@ -112,6 +126,17 @@ def simulate_endocrine(
 
 def simulate_retained(parameters, seconds=1.5, warm=WARMUP_H, output=OUTPUT_H):
     """Return LH/E2 after warmup, using the fast helper when available."""
+    feedback_h = parameters.get("e2_feedback_exponent")
+    if feedback_h is None:
+        feedback_h = parameters["central_hill_exponent"]
+    amplitude_h = parameters.get("n_amplitude_exponent")
+    if amplitude_h is None:
+        amplitude_h = parameters["central_hill_exponent"]
+    period_h = parameters.get("n_period_exponent")
+    if period_h is None:
+        period_h = parameters["central_hill_exponent"]
+    if any(not np.isfinite(h) or h <= 0 for h in (feedback_h, amplitude_h, period_h)):
+        raise ValueError('Central Hill exponents must be finite and positive')
     executable = cached_runner()
     if executable is None:
         raw = simulate_endocrine(output_h=output, warmup_h=warm,
@@ -122,7 +147,8 @@ def simulate_retained(parameters, seconds=1.5, warm=WARMUP_H, output=OUTPUT_H):
         with tempfile.TemporaryDirectory(prefix="hpg_") as directory:
             output_path = Path(directory) / "trace.bin"
             command = [str(executable), str(output_path), str(warm), str(output), str(seconds),
-                       *(str(parameters[key]) for key in KEYS)]
+                       *(str(parameters[key]) for key in KEYS), str(feedback_h),
+                       str(amplitude_h), str(period_h)]
             subprocess.run(command, check=True, capture_output=True,
                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             values = np.fromfile(output_path, dtype="<f8").reshape(-1, 2)
@@ -170,19 +196,22 @@ public class HpgSolver {
         double warm=double.Parse(args[1],CultureInfo.InvariantCulture);
         double output=double.Parse(args[2],CultureInfo.InvariantCulture);
         double dt=double.Parse(args[3],CultureInfo.InvariantCulture)/3600.0;
-        double[] p=new double[21];
+        double[] p=new double[22];
         for(int k=0;k<p.Length;k++) p[k]=double.Parse(args[k+4],CultureInfo.InvariantCulture);
         double constant_inflow=p[0],production_scale=p[1],activation_midpoint=p[2],activation_exponent=p[3],
             inhibition_midpoint=p[4],inhibition_exponent=p[5],n_gain=p[6],n_e2_midpoint=p[7],
             central_hill_exponent=p[8],n_relaxation=p[9],gnrh_pulse_jump=p[10],lh_gnrh_gain=p[11],
             period_min=p[12],period_max=p[13],scn_min=p[14],scn_max=p[15],sleep_multiplier=p[16],
-            scn_phase=p[17],gnrh_half_life_min=p[18],lh_half_life_min=p[19],e2_half_life_min=p[20];
+            scn_phase=p[17],gnrh_half_life_min=p[18],lh_half_life_min=p[19],e2_half_life_min=p[20],feedback_h=p[21];
+        // Optional trailing arguments retain compatibility with existing callers.
+        double amplitude_h=args.Length>26?double.Parse(args[26],CultureInfo.InvariantCulture):central_hill_exponent;
+        double period_h=args.Length>27?double.Parse(args[27],CultureInfo.InvariantCulture):central_hill_exponent;
         if(dt>1 || activation_exponent<1 || activation_exponent>8 || inhibition_exponent<1 || inhibition_exponent>8)
             throw new Exception("Invalid state step or LH powers");
         int total=(int)Math.Round((warm+output)/dt),start=(int)Math.Round(warm/dt);
-        double N=n_gain*Math.Pow(n_e2_midpoint,central_hill_exponent)/(Math.Pow(n_e2_midpoint,central_hill_exponent)+Math.Pow(19,central_hill_exponent));
+        double N=n_gain*Math.Pow(n_e2_midpoint,feedback_h)/(Math.Pow(n_e2_midpoint,feedback_h)+Math.Pow(19,feedback_h));
         double G=0,L=3,E=19,phi=0,R=Math.Pow(inhibition_midpoint,inhibition_exponent)/(Math.Pow(inhibition_midpoint,inhibition_exponent)+Math.Pow(3,inhibition_exponent));
-        double ke_pow=Math.Pow(n_e2_midpoint,central_hill_exponent),
+        double ke_pow=Math.Pow(n_e2_midpoint,feedback_h),
             ka_pow=Math.Pow(activation_midpoint,activation_exponent),
             ki_pow=Math.Pow(inhibition_midpoint,inhibition_exponent),
             kg=60*Math.Log(2)/gnrh_half_life_min,
@@ -193,13 +222,14 @@ public class HpgSolver {
                 if(i>=start){writer.Write(L);writer.Write(E);}
                 if(i==total)break;
                 double t=i*dt,clock=(t+7)%24,sleep=(clock>=23 || clock<7)?1:0;
-                double nh_pow=Math.Pow(N,central_hill_exponent),
-                    e_pow=Math.Pow(E,central_hill_exponent),
+                double np_pow=Math.Pow(N,period_h),
+                    na_pow=Math.Pow(N,amplitude_h),
+                    e_pow=Math.Pow(E,feedback_h),
                     la_pow=Math.Pow(L,activation_exponent),
                     li_pow=Math.Pow(L,inhibition_exponent);
-                double phi_next=phi+60*dt/((period_max-(period_max-period_min)*nh_pow/(1+nh_pow))*(1+(sleep_multiplier-1)*sleep));
+                double phi_next=phi+60*dt/((period_max-(period_max-period_min)*np_pow/(1+np_pow))*(1+(sleep_multiplier-1)*sleep));
                 double N_next=N+dt*n_relaxation*(n_gain*ke_pow/(ke_pow+e_pow)-N);
-                double G_next=G-dt*(kg)*G+gnrh_pulse_jump*nh_pow/(1+nh_pow)*((scn_max+scn_min)/2+(scn_max-scn_min)/2*Math.Cos(2*Math.PI*(t%24-scn_phase)/24))*(Math.Floor(phi_next)-Math.Floor(phi));
+                double G_next=G-dt*(kg)*G+gnrh_pulse_jump*na_pow/(1+na_pow)*((scn_max+scn_min)/2+(scn_max-scn_min)/2*Math.Cos(2*Math.PI*(t%24-scn_phase)/24))*(Math.Floor(phi_next)-Math.Floor(phi));
                 double L_next=L+dt*(lh_gnrh_gain*G-(kl)*L);
                 double R_next=R+dt*(ki_pow/(ki_pow+li_pow)-R);
                 double E_next=E+dt*(constant_inflow+production_scale*la_pow/(ka_pow+la_pow)*R-(kel)*E);

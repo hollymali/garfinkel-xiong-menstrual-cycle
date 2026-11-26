@@ -3,3 +3,8 @@ tmp/
 _archive/
 _audit_hpg/
 thermo_scripts/
+
+# Local plotting dependencies and temporary analysis caches.
+.analysis_deps/
+meeting12/menopause_results/.mplconfig/
+meeting12/menopause_results/.solver_*/

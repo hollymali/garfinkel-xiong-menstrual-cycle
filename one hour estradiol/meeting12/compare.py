@@ -3,7 +3,6 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
-from scipy.signal import detrend
 
 from model import simulate_e2
 
@@ -12,16 +11,17 @@ folder = Path(__file__).resolve().parent
 # 1. Sample both traces every 7 minutes for 3 days, starting at 08:00.
 step = 7 / 60  # hours
 hours = np.arange(0, 72, step)
-model_time, e2 = simulate_e2()
-model = np.interp(96 + 1 + hours, model_time, e2)  # 96 h warmup, then 07:00 to 08:00
+_, e2 = simulate_e2()
+model = e2[97 * 2400::280][:len(hours)]  # 2400 model points per hour
 
 day_hours, day_e2 = np.loadtxt(folder / 'licinio.csv', delimiter=',', skiprows=1, unpack=True)
 licinio = np.interp(hours % 24, day_hours, day_e2, period=24)  # Repeat the digitized day
 
-# 2. Ivy's FFT calculation. Drop the zero-frequency and final Nyquist bins.
+# 2. Calculate |rFFT|^2 directly, without subtracting the mean or dividing by N.
+# Drop the zero-frequency and final Nyquist bins.
 def power(trace):
-    coefficients = np.fft.rfft(detrend(trace))
-    return np.abs(coefficients[1:-1])**2 / len(trace)
+    coefficients = np.fft.rfft(trace)
+    return np.abs(coefficients[1:-1])**2
 
 
 model_power = power(model)

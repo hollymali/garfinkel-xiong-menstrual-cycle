@@ -1,0 +1,92 @@
+{
+  "model_file": "MODEL.py",
+  "model_sha256": "6433ff0391cd0012ca88e9f72dc8da8b33e6b1aee2291e60d4d69f24fad405b3",
+  "parameters": {
+    "constant_inflow": 6,
+    "production_scale": 210.7,
+    "activation_midpoint": 1,
+    "activation_exponent": 5,
+    "inhibition_midpoint": 1,
+    "inhibition_exponent": 5,
+    "n_gain": 1,
+    "n_e2_midpoint": 30.2,
+    "e2_feedback_exponent": 2.36,
+    "n_period_exponent": 2.36,
+    "n_amplitude_exponent": 2.36,
+    "n_relaxation": 1,
+    "gnrh_pulse_jump": 1,
+    "lh_gnrh_gain": 1,
+    "period_min": 67.5,
+    "period_max": 76.73,
+    "scn_min": 35,
+    "scn_max": 277,
+    "sleep_multiplier": 1.55,
+    "scn_phase": 16.8,
+    "gnrh_half_life_min": 4.09,
+    "lh_half_life_min": 29,
+    "e2_half_life_min": 22.53
+  },
+  "sample_count": 618,
+  "sample_minutes": 7,
+  "warmup_hours": 96,
+  "band_fraction": 0.05,
+  "band_bin_counts": [
+    7,
+    3,
+    1,
+    1,
+    1,
+    1
+  ],
+  "start_clock_hour": {
+    "joint_and_amplitude": 8,
+    "lh_and_scn": 7
+  },
+  "scn_sine_residuals_pg_ml": {
+    "45": {
+      "median_absolute_gap": 4.142608272993932,
+      "mean_absolute_gap": 4.673378089691315
+    },
+    "35": {
+      "median_absolute_gap": 4.86602538369975,
+      "mean_absolute_gap": 5.270271023773681
+    },
+    "25": {
+      "median_absolute_gap": 5.395319138559524,
+      "mean_absolute_gap": 5.873564399496975
+    }
+  },
+  "figures": {
+    "lh_amplitude_joint_heatmaps_relative.png": {
+      "width": 2880,
+      "height": 1440,
+      "sha256": "8004a6416936dc716fe5c150e164e66c19bb213b5e7782f3dbe887f4919563ec"
+    },
+    "n_amplitude_rhythm_heatmap.png": {
+      "width": 2340,
+      "height": 1710,
+      "sha256": "7ca50a1eb8ab70107d2ada27658f88f3c4afa63751e616e8434f031d65eb6589"
+    },
+    "lh_desensitization_rhythm_heatmap.png": {
+      "width": 2340,
+      "height": 1710,
+      "sha256": "7b85f304b970a57f9650cf6ef02502be109bde2e22a94297e3588bbd5f3a70fe"
+    },
+    "scn_minimum_rhythm_heatmap.png": {
+      "width": 2340,
+      "height": 1710,
+      "sha256": "b5e0599ccb89d9fa01293119a619e8a486a0a7e6c84231b0507ed24551b284db"
+    },
+    "scn_three_day_median_absolute_gap.png": {
+      "width": 2520,
+      "height": 1620,
+      "sha256": "ed1a9b35c181e7daa571f5afb8afb01145949596bbcc1547c4b128f3a8d907dd"
+    }
+  },
+  "joint_shape": [
+    6,
+    18,
+    17
+  ],
+  "cache_reuse": true
+}

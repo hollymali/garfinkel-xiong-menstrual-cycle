@@ -1,0 +1,415 @@
+{
+  "convention": "abs(rfft(raw E2))**2; no mean subtraction; no division by N or N**2",
+  "regressions": [
+    {
+      "calculation": "scn_minimum_heatmap nonzero spectra",
+      "count": 6489,
+      "max_absolute_difference": 3.725290298461914e-09,
+      "max_relative_difference": 5.627216428273636e-12
+    },
+    {
+      "calculation": "scn_minimum_heatmap band powers",
+      "count": 126,
+      "max_absolute_difference": 3.725290298461914e-09,
+      "max_relative_difference": 1.883287963062847e-15
+    },
+    {
+      "calculation": "scn_minimum_heatmap actual band powers",
+      "count": 126,
+      "max_absolute_difference": 3.725290298461914e-09,
+      "max_relative_difference": 1.883287963062847e-15
+    },
+    {
+      "calculation": "scn_minimum_heatmap circadian shares",
+      "count": 126,
+      "max_absolute_difference": 3.885780586188048e-16,
+      "max_relative_difference": 1.9196411986587313e-15
+    },
+    {
+      "calculation": "scn_minimum_heatmap cached nearest-bin powers",
+      "count": 126,
+      "max_absolute_difference": 3.725290298461914e-09,
+      "max_relative_difference": 3.88381534857718e-15
+    },
+    {
+      "calculation": "n_amplitude_rhythm_heatmap nonzero spectra",
+      "count": 5562,
+      "max_absolute_difference": 3.725290298461914e-09,
+      "max_relative_difference": 1.1140471186919758e-11
+    },
+    {
+      "calculation": "n_amplitude_rhythm_heatmap band powers",
+      "count": 108,
+      "max_absolute_difference": 3.725290298461914e-09,
+      "max_relative_difference": 3.860080356987539e-15
+    },
+    {
+      "calculation": "n_amplitude_rhythm_heatmap actual band powers",
+      "count": 108,
+      "max_absolute_difference": 3.725290298461914e-09,
+      "max_relative_difference": 3.860080356987539e-15
+    },
+    {
+      "calculation": "n_amplitude_rhythm_heatmap circadian shares",
+      "count": 108,
+      "max_absolute_difference": 2.220446049250313e-16,
+      "max_relative_difference": 4.22218329605312e-15
+    },
+    {
+      "calculation": "n_amplitude_rhythm_heatmap saved band powers",
+      "count": 108,
+      "max_absolute_difference": 3.725290298461914e-09,
+      "max_relative_difference": 3.860080356987539e-15
+    },
+    {
+      "calculation": "n_amplitude_rhythm_heatmap baseline ratios",
+      "count": 108,
+      "max_absolute_difference": 5.3290705182007514e-14,
+      "max_relative_difference": 6.1147198649473555e-15
+    },
+    {
+      "calculation": "lh_desensitization_rhythm_heatmap nonzero spectra",
+      "count": 6489,
+      "max_absolute_difference": 2.3283064365386963e-09,
+      "max_relative_difference": 2.7776788886575674e-11
+    },
+    {
+      "calculation": "lh_desensitization_rhythm_heatmap band powers",
+      "count": 126,
+      "max_absolute_difference": 2.3283064365386963e-09,
+      "max_relative_difference": 5.121066788247256e-15
+    },
+    {
+      "calculation": "lh_desensitization_rhythm_heatmap actual band powers",
+      "count": 126,
+      "max_absolute_difference": 2.3283064365386963e-09,
+      "max_relative_difference": 5.121066788247256e-15
+    },
+    {
+      "calculation": "lh_desensitization_rhythm_heatmap circadian shares",
+      "count": 126,
+      "max_absolute_difference": 2.0816681711721685e-16,
+      "max_relative_difference": 5.036397995369012e-15
+    },
+    {
+      "calculation": "lh_desensitization_rhythm_heatmap saved band powers",
+      "count": 126,
+      "max_absolute_difference": 2.3283064365386963e-09,
+      "max_relative_difference": 5.121066788247256e-15
+    },
+    {
+      "calculation": "lh_desensitization_rhythm_heatmap baseline ratios",
+      "count": 126,
+      "max_absolute_difference": 6.661338147750939e-15,
+      "max_relative_difference": 5.863377219343763e-15
+    },
+    {
+      "calculation": "lh_amplitude_joint_heatmaps nonzero spectra",
+      "count": 94554,
+      "max_absolute_difference": 9.313225746154785e-09,
+      "max_relative_difference": 5.55118524857434e-11
+    },
+    {
+      "calculation": "lh_amplitude_joint_heatmaps band powers",
+      "count": 1836,
+      "max_absolute_difference": 7.450580596923828e-09,
+      "max_relative_difference": 1.7526985984918453e-13
+    },
+    {
+      "calculation": "lh_amplitude_joint_heatmaps actual band powers",
+      "count": 1836,
+      "max_absolute_difference": 7.450580596923828e-09,
+      "max_relative_difference": 1.7526985984918453e-13
+    },
+    {
+      "calculation": "lh_amplitude_joint_heatmaps circadian shares",
+      "count": 1836,
+      "max_absolute_difference": 3.3306690738754696e-16,
+      "max_relative_difference": 1.7534874107187666e-13
+    },
+    {
+      "calculation": "lh_amplitude_joint_heatmaps saved band powers",
+      "count": 1836,
+      "max_absolute_difference": 7.450580596923828e-09,
+      "max_relative_difference": 1.7526985984918453e-13
+    },
+    {
+      "calculation": "lh_amplitude_joint_heatmaps baseline ratios",
+      "count": 1836,
+      "max_absolute_difference": 6.750155989720952e-14,
+      "max_relative_difference": 1.7389652798655245e-13
+    },
+    {
+      "calculation": "Meeting 12 nearest-bin sweep",
+      "count": 918,
+      "max_absolute_difference": 5.587935447692871e-09,
+      "max_relative_difference": 6.270340779773517e-14
+    },
+    {
+      "calculation": "Meeting 12 baseline",
+      "count": 6,
+      "max_absolute_difference": 2.3283064365386963e-09,
+      "max_relative_difference": 2.605023608752891e-15
+    },
+    {
+      "calculation": "meeting13\\archive\\feedback_fft\\fft_heatmaps.npz powers",
+      "count": 918,
+      "max_absolute_difference": 5.587935447692871e-09,
+      "max_relative_difference": 4.787902280925333e-14
+    },
+    {
+      "calculation": "meeting13\\archive\\feedback_fft\\fft_heatmaps.npz baseline",
+      "count": 6,
+      "max_absolute_difference": 2.3283064365386963e-09,
+      "max_relative_difference": 2.605023608752891e-15
+    },
+    {
+      "calculation": "meeting13\\archive\\feedback_fft\\fft_heatmaps.npz ratios",
+      "count": 918,
+      "max_absolute_difference": 8.43769498715119e-15,
+      "max_relative_difference": 4.644651952614045e-14
+    },
+    {
+      "calculation": "Archived nonzero spectra",
+      "count": 47124,
+      "max_absolute_difference": 5.587935447692871e-09,
+      "max_relative_difference": 1.1255560532616442e-11
+    },
+    {
+      "calculation": "meeting13\\archive\\feedback_fft\\window_15min\\fft_heatmaps.npz powers",
+      "count": 918,
+      "max_absolute_difference": 5.587935447692871e-09,
+      "max_relative_difference": 2.3622984836844566e-14
+    },
+    {
+      "calculation": "meeting13\\archive\\feedback_fft\\window_15min\\fft_heatmaps.npz baseline",
+      "count": 6,
+      "max_absolute_difference": 2.3283064365386963e-09,
+      "max_relative_difference": 2.605023608752891e-15
+    },
+    {
+      "calculation": "meeting13\\archive\\feedback_fft\\window_15min\\fft_heatmaps.npz ratios",
+      "count": 918,
+      "max_absolute_difference": 8.43769498715119e-15,
+      "max_relative_difference": 2.511309268915822e-14
+    },
+    {
+      "calculation": "meeting13\\archive\\feedback_fft\\window_2p5min\\fft_heatmaps.npz powers",
+      "count": 918,
+      "max_absolute_difference": 5.587935447692871e-09,
+      "max_relative_difference": 4.787902280925333e-14
+    },
+    {
+      "calculation": "meeting13\\archive\\feedback_fft\\window_2p5min\\fft_heatmaps.npz baseline",
+      "count": 6,
+      "max_absolute_difference": 2.3283064365386963e-09,
+      "max_relative_difference": 2.605023608752891e-15
+    },
+    {
+      "calculation": "meeting13\\archive\\feedback_fft\\window_2p5min\\fft_heatmaps.npz ratios",
+      "count": 918,
+      "max_absolute_difference": 8.43769498715119e-15,
+      "max_relative_difference": 4.644651952614045e-14
+    },
+    {
+      "calculation": "meeting13\\archive\\feedback_fft\\window_5min\\fft_heatmaps.npz powers",
+      "count": 918,
+      "max_absolute_difference": 5.587935447692871e-09,
+      "max_relative_difference": 4.787902280925333e-14
+    },
+    {
+      "calculation": "meeting13\\archive\\feedback_fft\\window_5min\\fft_heatmaps.npz baseline",
+      "count": 6,
+      "max_absolute_difference": 2.3283064365386963e-09,
+      "max_relative_difference": 2.605023608752891e-15
+    },
+    {
+      "calculation": "meeting13\\archive\\feedback_fft\\window_5min\\fft_heatmaps.npz ratios",
+      "count": 918,
+      "max_absolute_difference": 8.43769498715119e-15,
+      "max_relative_difference": 4.644651952614045e-14
+    }
+  ],
+  "updated_pngs": [
+    "meeting13\\archive\\feedback_fft\\fft_heatmaps.png",
+    "meeting13\\archive\\feedback_fft\\fft_heatmaps_relative.png",
+    "meeting13\\archive\\feedback_fft\\window_15min\\fft_heatmaps.png",
+    "meeting13\\archive\\feedback_fft\\window_15min\\fft_heatmaps_relative.png",
+    "meeting13\\archive\\feedback_fft\\window_2p5min\\fft_heatmaps.png",
+    "meeting13\\archive\\feedback_fft\\window_2p5min\\fft_heatmaps_relative.png",
+    "meeting13\\archive\\feedback_fft\\window_5min\\fft_heatmaps.png",
+    "meeting13\\archive\\feedback_fft\\window_5min\\fft_heatmaps_relative.png",
+    "meeting12\\fft_heatmaps.png",
+    "meeting12\\fft_heatmaps_relative.png",
+    "meeting12\\e2_FFTs.png",
+    "meeting12\\parameter_sweep.png",
+    "meeting13\\figures\\lh_amplitude_joint_heatmaps_relative.png",
+    "meeting13\\figures\\n_amplitude_rhythm_heatmap.png",
+    "meeting13\\figures\\lh_desensitization_rhythm_heatmap.png",
+    "meeting13\\figures\\scn_minimum_rhythm_heatmap.png",
+    "meeting13\\figures\\previews\\parameter_sweep.png",
+    "meeting13\\figures\\previews\\historical_ranges_preview.png"
+  ],
+  "model_hashes": {
+    "meeting12\\model.py": "bd36f28c6bdffa2004ef34b840070714ad0010ec9de0023917efe594517168ab",
+    "meeting12\\sweep_model.py": "d72641b6182897810a6018f53f827629a2e09517a78ba9a32cf6339babf0e38f",
+    "meeting13\\MODEL.py": "6433ff0391cd0012ca88e9f72dc8da8b33e6b1aee2291e60d4d69f24fad405b3"
+  },
+  "cached_raw_sample_hashes": {
+    "scn_minimum_heatmap": "04a6e88bfe7b754bf95561560d846371835b2087296075877496b6d5e2d152e3",
+    "n_amplitude_rhythm_heatmap": "79fa9c71c5270410e46dd8cc3c399083feca9515aa6571ae8bf8de05ea41bbbd",
+    "lh_desensitization_rhythm_heatmap": "4c0dd98b585d68e0b197f8d08dd95bd814aefae512e92aa531509b9a0bbe6ec7",
+    "lh_amplitude_joint_heatmaps": "613055e3b63ed2935b0cc23a013af192018e6a164a2450a005c789a421177986"
+  },
+  "longer_band_preservation_classification_identical": true,
+  "direct_fft_source_audit": [
+    {
+      "file": "meeting12\\check_parameter_sweep_fft.py",
+      "line": 74,
+      "raw_input": "signal"
+    },
+    {
+      "file": "meeting12\\compare.py",
+      "line": 23,
+      "raw_input": "trace"
+    },
+    {
+      "file": "meeting12\\parameter_sweep.py",
+      "line": 42,
+      "raw_input": "values"
+    },
+    {
+      "file": "meeting13\\code\\analyze_scn_rhythms.py",
+      "line": 97,
+      "raw_input": "traces"
+    },
+    {
+      "file": "meeting13\\code\\parameter_sweep.py",
+      "line": 44,
+      "raw_input": "values"
+    },
+    {
+      "file": "meeting13\\code\\pulse_steepness_heatmaps.py",
+      "line": 83,
+      "raw_input": "samples"
+    },
+    {
+      "file": "meeting13\\code\\scn_minimum_heatmap.py",
+      "line": 84,
+      "raw_input": "samples"
+    },
+    {
+      "file": "meeting13\\code\\scn_minimum_heatmap.py",
+      "line": 136,
+      "raw_input": "samples"
+    },
+    {
+      "file": "meeting13\\code\\sweep_lh_amplitude_heatmaps.py",
+      "line": 96,
+      "raw_input": "samples"
+    }
+  ],
+  "analytical_power_checks": "all six exact-bin amplitudes match (N*A/2)^2; raw DC retained in saved full spectra; power shares match analytic ratios",
+  "additional_heatmap_generators": "feedback, shared central exponent, pulse-amplitude and pulse-period paths verified",
+  "standalone_scn_analysis": "direct raw FFT powers verified for all 24 reported bins",
+  "png_validation": {
+    "meeting13\\archive\\feedback_fft\\fft_heatmaps.png": {
+      "width": 2880,
+      "height": 1440,
+      "sha256": "fcf1ba693175446ea550da8ed6815f5860030c673aab397dded943feaf3bbe3d"
+    },
+    "meeting13\\archive\\feedback_fft\\fft_heatmaps_relative.png": {
+      "width": 2880,
+      "height": 1440,
+      "sha256": "0e1425db379c92f943bf81dfdf247fc34e3e3d4795550ac7c66e74a2cab641be"
+    },
+    "meeting13\\archive\\feedback_fft\\window_15min\\fft_heatmaps.png": {
+      "width": 2880,
+      "height": 1440,
+      "sha256": "d61c86f6c764d50894b1af96b757bb8e6a80dc767bb78605db4f9c8aa136f96d"
+    },
+    "meeting13\\archive\\feedback_fft\\window_15min\\fft_heatmaps_relative.png": {
+      "width": 2880,
+      "height": 1440,
+      "sha256": "9fdc8991ed19bb317c794ea3ad68d0f4a5451abcfceb8d8db2ca99379035e57e"
+    },
+    "meeting13\\archive\\feedback_fft\\window_2p5min\\fft_heatmaps.png": {
+      "width": 2880,
+      "height": 1440,
+      "sha256": "98410a16e3e52063f64ea84ae38aeae7b0f5414d5d4a3e696672c44d96e534b0"
+    },
+    "meeting13\\archive\\feedback_fft\\window_2p5min\\fft_heatmaps_relative.png": {
+      "width": 2880,
+      "height": 1440,
+      "sha256": "d82da62f15cf680d67661e52eff76caf59a0e47d81ddd4aaca0e68815b73a968"
+    },
+    "meeting13\\archive\\feedback_fft\\window_5min\\fft_heatmaps.png": {
+      "width": 2880,
+      "height": 1440,
+      "sha256": "ebd7eb29c53de0f7c65891fbaa340da5fe35ce85392833dd87ca9e1966a29973"
+    },
+    "meeting13\\archive\\feedback_fft\\window_5min\\fft_heatmaps_relative.png": {
+      "width": 2880,
+      "height": 1440,
+      "sha256": "b0047f7fb157fa872efa3861eac3016f72849c32606fac97a58ff9b6e3de2dc8"
+    },
+    "meeting12\\fft_heatmaps.png": {
+      "width": 1920,
+      "height": 2160,
+      "sha256": "60d3aca4b68fb2bfb7b1520ada22907020f6ce05b8a1b951e3e8bc38909a9a73"
+    },
+    "meeting12\\fft_heatmaps_relative.png": {
+      "width": 1920,
+      "height": 2160,
+      "sha256": "c191d149ef743284ea51a560cc2bb920ca5d6211810228a00eea4d8372fc47e5"
+    },
+    "meeting12\\e2_FFTs.png": {
+      "width": 1760,
+      "height": 1760,
+      "sha256": "49ea09474d4762c60f93d08eb14834c1fc363bc1c7fcd88cd51a4673a2ae3f07"
+    },
+    "meeting12\\parameter_sweep.png": {
+      "width": 2340,
+      "height": 1430,
+      "sha256": "42d095343336e4debf02f74d055908f66ac769319a9f30a5c26ed8eaa3b6e630"
+    },
+    "meeting13\\figures\\lh_amplitude_joint_heatmaps_relative.png": {
+      "width": 2880,
+      "height": 1440,
+      "sha256": "8004a6416936dc716fe5c150e164e66c19bb213b5e7782f3dbe887f4919563ec"
+    },
+    "meeting13\\figures\\n_amplitude_rhythm_heatmap.png": {
+      "width": 2340,
+      "height": 1710,
+      "sha256": "7ca50a1eb8ab70107d2ada27658f88f3c4afa63751e616e8434f031d65eb6589"
+    },
+    "meeting13\\figures\\lh_desensitization_rhythm_heatmap.png": {
+      "width": 2340,
+      "height": 1710,
+      "sha256": "7b85f304b970a57f9650cf6ef02502be109bde2e22a94297e3588bbd5f3a70fe"
+    },
+    "meeting13\\figures\\scn_minimum_rhythm_heatmap.png": {
+      "width": 2340,
+      "height": 1710,
+      "sha256": "b5e0599ccb89d9fa01293119a619e8a486a0a7e6c84231b0507ed24551b284db"
+    },
+    "meeting13\\figures\\previews\\parameter_sweep.png": {
+      "width": 2340,
+      "height": 1430,
+      "sha256": "c5ad8c50dcec996e2ecf47530815b72e8609810505a156071d815c94d3e098ef"
+    },
+    "meeting13\\figures\\previews\\historical_ranges_preview.png": {
+      "width": 1980,
+      "height": 1210,
+      "sha256": "1d66a7a86132a118b18df271619e478499fce8cba855a4b745bf2a15e359115e"
+    }
+  },
+  "model_equations_and_parameters_unchanged": true,
+  "sample_count": 618,
+  "sample_minutes": 7,
+  "checks": "passed",
+  "parameter_sweep_checks": "Meeting 12 full solver/FFT/GUI checks and Meeting 13 independent slider/FFT/reset/tab checks passed",
+  "visual_layout_review": "All 18 regenerated FFT PNGs inspected; titles, heatmaps, axes, legends and colorbars render correctly.",
+  "reproducible_setup_and_source_checks": "passed",
+  "maximum_relative_difference_in_displayed_results": 1.7534874107187666e-13
+}

@@ -1,0 +1,44 @@
+{
+  "meeting12_files_unchanged": 31,
+  "windows_acceleration_tested": true,
+  "shared_2_36_regression": "bit-for-bit identical for all states over 169 hours",
+  "exponent_defaults": {
+    "e2_feedback_exponent": 2.36,
+    "n_period_exponent": 2.36,
+    "n_amplitude_exponent": 2.36
+  },
+  "full_run_solver_max_absolute_error": {
+    "LH": 3.552713678800501e-15,
+    "E2": 7.105427357601002e-14
+  },
+  "meeting12_current_2_36_baseline_reproduced": true,
+  "independent_equations_and_fast_serialization_cases": 12,
+  "python_fallback_and_invalid_exponents": "passed",
+  "gui": "single window; all tabs; each slider updates trace/FFT; joint edits; reset; bounds; clock input",
+  "historical_range_labels": "shared historical exponent only; independent ranges unvalidated",
+  "default_three_day_target": "First 3-day target: PASS. Graphs and checks: 1.5 s.",
+  "windows_interactive_backend": "TkAgg window, event loop and asynchronous solver update passed",
+  "setup": "reproducible, idempotent and refuses to overwrite different files",
+  "elapsed_seconds": 99.53,
+  "fft_clock_alignment": {
+    "parameter_sweep": "code/parameter_sweep.py",
+    "model_time_zero": "07:00",
+    "warmup_h": 96,
+    "first_fft_absolute_model_time_h": 97,
+    "first_fft_display_relative_time_h": 1,
+    "first_fft_clock_time": "08:00",
+    "licinio_time_zero": "08:00",
+    "sample_minutes": 7,
+    "sample_count": 618,
+    "checked_live_gui_slider_updates": true
+  },
+  "raw_power_refresh_gui": {
+    "gui": "single window; all tabs; each slider updates trace/FFT; joint edits; reset; bounds; clock input",
+    "historical_range_labels": "shared historical exponent only; independent ranges unvalidated",
+    "default_three_day_target": "First 3-day target: PASS. Graphs and checks: 1.5 s."
+  },
+  "raw_power_refresh_source_and_setup": {
+    "meeting12_files_unchanged": 31,
+    "setup": "reproducible, idempotent and refuses to overwrite different files"
+  }
+}

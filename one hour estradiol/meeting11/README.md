@@ -8,7 +8,7 @@ The rounded reference model has a **fixed one-hour ovarian response time**. `MOD
 
 The interactive explorer now lives in `meeting12/parameter_sweep.py` and uses the newer baseline documented there. It includes the digitized Licinio reference and the FFT in the same window. The saved Meeting 11 previews show the earlier baseline.
 
-FFT processing matches `meeting12/compare.py`: both traces are sampled every seven minutes for 72 hours starting at 08:00 after the model warmup, linearly detrended, and transformed using `rfft`. Power is `abs(coefficients)**2 / N`, with the zero-frequency and final bins omitted. The gray reference is a repeated digitized day, not three independently recorded days; the plots show raw FFT power without normalization to each trace's maximum.
+The current FFT processing in `meeting12/compare.py` samples both traces every seven minutes for 72 hours starting at 08:00 after the model warmup. It transforms the raw samples directly using `rfft`, without mean subtraction or detrending. Power is `abs(coefficients)**2`, with no division by N or N²; the zero-frequency and final bins are omitted from the period plots. The gray reference is a repeated digitized day, not three independently recorded days. The saved Meeting 11 previews retain their historical baseline and processing.
 
 ## Notation and clock
 
