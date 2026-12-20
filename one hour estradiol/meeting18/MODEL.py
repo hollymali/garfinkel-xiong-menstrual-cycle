@@ -1,4 +1,4 @@
-"""Meeting 18 model with sinusoidal SCN.
+"""HPG model for Meeting 18 with sinusoidal SCN.
 
 Time is in hours from 08:00. The SCN ranges from scn_min to scn_max.
 The default scn_phase of 16 hours puts its peak at midnight.
@@ -8,41 +8,39 @@ The same Euler updates serve full traces, sampled sweeps and added-E2 experiment
 
 import numpy as np
 
-
-"""These are our parameter constants, our simple model sets as many to 1 as possible"""
+# Default values for a single baseline run. Sweeps override only the parameters they vary.
 REFERENCE = {
-    "production_scale": 269.3, # Maximum LH-based production, pg/mL
-    "activation_midpoint": 0.65, # Half saturation density of LH for stimulation of E2
-    "activation_exponent": 4.94, # Hill coefficient for LH stimulation of E2
-    "inhibition_midpoint": 0.54, # Half saturation density of LH for inhibition of ovarian responsiveness
-    "inhibition_exponent": 4, # Hill coefficient for LH inhibition of ovarian responsiveness
-    "n_production_rate": 1.23, # Maximum production rate in dN/dt
-    "n_e2_midpoint": 37.92, # Half saturation density of E2 for inhibition of N production
-    "e2_feedback_exponent": 4.21, # Hill coefficient for E2 inhibition of N production
-    "n_period_exponent": 3.71, # Hill coefficient for N modulated decrease in GnRH interpulse period
-    "n_amplitude_exponent": 4.5, # Hill coefficient for N modulated increase in GnRH pulse amplitude
-    "n_relaxation": 1.14, # Constant decay term for N
-    "lh_gnrh_gain": 0.65, # Maximum GnRH activation of LH production
-    "period_min": 56.01, # Shortest waking GnRH interpulse period, min
-    "period_range": 9.44, # Difference between longest and shortest waking periods, min
-    "scn_min": 21, # Minimum SCN value
-    "scn_max": 267.4, # Maximum SCN value
-    "sleep_multiplier": 1.60, # GnRH interpulse period multiplier during sleep
-    "scn_phase": 16, # SCN peak at midnight, 16 hours from 08:00
-    "gnrh_decay": 10.94, # Hourly decay rate
-    "lh_decay": 2.08, # Hourly decay rate
-    "e2_decay": 1.91, # Hourly decay rate
+    "production_scale": 269.3,  # Maximum E2 production rate, pg/mL/h
+    "activation_midpoint": 0.65,  # Half-saturation concentration of LH for stimulation of E2
+    "activation_exponent": 4.94,  # Hill coefficient for LH stimulation of E2
+    "inhibition_midpoint": 0.54,  # Half-saturation concentration of LH for inhibition of ovarian responsiveness
+    "inhibition_exponent": 4,  # Hill coefficient for LH inhibition of ovarian responsiveness
+    "n_production_rate": 1.23,  # Maximum production rate in dN/dt
+    "n_e2_midpoint": 37.92,  # Half-saturation concentration of E2 for inhibition of N production
+    "e2_feedback_exponent": 4.21,  # Hill coefficient for E2 inhibition of N production
+    "n_period_exponent": 3.71,  # Hill coefficient for N modulated decrease in GnRH interpulse period
+    "n_amplitude_exponent": 4.5,  # Hill coefficient for N modulated increase in GnRH pulse amplitude
+    "n_relaxation": 1.14,  # Constant decay term for N
+    "lh_gnrh_gain": 0.65,  # Maximum GnRH activation of LH production
+    "period_min": 56.01,  # Shortest waking GnRH interpulse period, min
+    "period_range": 9.44,  # Difference between longest and shortest waking periods, min
+    "scn_min": 21,  # Minimum SCN value
+    "scn_max": 267.4,  # Maximum SCN value
+    "sleep_multiplier": 1.60,  # GnRH interpulse period multiplier during sleep
+    "scn_phase": 16,  # SCN peak at midnight, 16 hours from 08:00
+    "gnrh_decay": 10.94,  # Hourly decay rate
+    "lh_decay": 2.08,  # Hourly decay rate
+    "e2_decay": 1.91,  # Hourly decay rate
 }
 KEYS = tuple(REFERENCE)
 START_CLOCK_H = 8
 SLEEP_START_CLOCK_H = 23
 SLEEP_END_CLOCK_H = 7
-STEP_H = 1.5 / 3600. # Solver uses 1.5 second steps, which is equivalent to 1.5/3600 hours
-WARMUP_H = 96. # Simulate for 4 days to let system settle
-OUTPUT_H = 72. # Simulate for 3 days after warmup to measure behavior
+STEP_H = 1.5 / 3600.  # Solver uses 1.5 second steps, which is equivalent to 1.5/3600 hours
+WARMUP_H = 96.  # Simulate for 4 days to let system settle
+OUTPUT_H = 72.  # Default analysis window after warmup
 
 
-"""Default parameters match the REFERENCE dict"""
 def simulate_endocrine(
     output_h=OUTPUT_H,
     warmup_h=WARMUP_H,
